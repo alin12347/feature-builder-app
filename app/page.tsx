@@ -137,7 +137,7 @@ export default function Home() {
                   <div className="text-5xl mb-4">✨</div>
                   <h2 className="text-2xl font-bold text-white mb-2">Feature Complete!</h2>
                   <p className="text-slate-400 mb-6">
-                    Your feature "{currentFeature.title}" has been successfully implemented.
+                    Your feature &quot;{currentFeature.title}&quot; has been successfully implemented.
                   </p>
                   <button
                     onClick={handleNewFeature}
