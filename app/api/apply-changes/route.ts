@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateCode, createCommitMessage } from '@/lib/openai'
-import { writeFileContent, getFileContent } from '@/lib/git'
+import { getFileContent } from '@/lib/git'
 import path from 'path'
 import type { Proposal } from '@/lib/types'
 
 export async function POST(request: NextRequest) {
   try {
-    const { featureId, proposal, codebasePath } = (await request.json()) as {
-      featureId: string
+    const { proposal, codebasePath } = (await request.json()) as {
       proposal: Proposal
       codebasePath: string
     }
@@ -27,6 +26,7 @@ export async function POST(request: NextRequest) {
           `Create a new ${path.extname(file.path)} file for: ${file.description}`,
           proposal.implementation
         )
+        console.log(`Generated ${code.length} characters for ${file.path}`)
         changes.push(`Create: ${file.path}`)
         // In production: await writeFileContent(fullPath, code)
       } else if (file.type === 'modify') {
@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
           `Modify this file to: ${file.description}\n\nOriginal:\n${originalContent}`,
           proposal.implementation
         )
+        console.log(`Generated ${modifiedCode.length} characters for ${file.path}`)
         changes.push(`Modify: ${file.path}`)
         // In production: await writeFileContent(fullPath, modifiedCode)
       }
